@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佐助在栖霞 - 南京栖霞区租房平台</title>
+    <style>
+        /* ========== 全局重置与基础变量 ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --primary-lighter: #eff6ff;
+            --white: #ffffff;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.12);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 0 24px;
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .navbar-nav a:hover,
+        .navbar-nav a.active {
+            color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-lighter);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .favorites-badge {
+            position: relative;
+        }
+
+        .favorites-count {
+            position: absolute;
+            top: -4px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .favorites-count:empty {
+            display: none;
+        }
+
+        /* 移动端菜单按钮 */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        /* ========== Hero 区域 ========== */
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 30%, #1e40af 100%);
+            color: var(--white);
+            padding: 60px 24px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            font-weight: 400;
+            position: relative;
+        }
+
+        /* ========== 搜索筛选区域 ========== */
+        .search-section {
+            max-width: 1280px;
+            margin: -28px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 28px 32px;
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .search-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-input {
+            height: 44px;
+            padding: 0 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+            width: 100%;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        select.search-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%2394a3b8'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        .price-range-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-range-row .search-input {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .price-range-row span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* 户型筛选按钮组 */
+        .room-type-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .room-type-btn {
+            padding: 8px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: 50px;
+            background: var(--white);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+
+        .room-type-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .room-type-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .search-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-shrink: 0;
+        }
+
+        /* ========== 内容区布局 ========== */
+        .content-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* 地图示意 */
+        .map-section {
+            margin-bottom: 36px;
+        }
+
+        .map-section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .map-placeholder {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 25%, #e8f0fe 50%, #a8c8fa 75%, #d2e3fc 100%);
+            box-shadow: var(--shadow-md);
+        }
+
+        .map-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .map-label {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: rgba(30, 41, 59, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .map-label-tl { top: 16px; left: 16px; }
+        .map-label-br { bottom: 16px; right: 16px; }
+        .map-label-tr { top: 16px; right: 16px; }
+        .map-label-bl { bottom: 16px; left: 16px; }
+
+        .map-roads {
+            position: absolute;
+            inset: 0;
+        }
+
+        .map-road {
+            position: absolute;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .map-road-h1 { top: 30%; left: 0; right: 0; height: 3px; }
+        .map-road-h2 { top: 60%; left: 0; right: 0; height: 3px; }
+        .map-road-v1 { left: 25%; top: 0; bottom: 0; width: 3px; }
+        .map-road-v2 { left: 55%; top: 0; bottom: 0; width: 3px; }
+        .map-road-v3 { left: 80%; top: 0; bottom: 0; width: 3px; }
+
+        /* 地图标记点 */
+        .map-marker {
+            position: absolute;
+            z-index: 2;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s;
+        }
+
+        .map-marker:hover {
+            transform: translate(-50%, -50%) scale(1.3);
+            z-index: 5;
+        }
+
+        .marker-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        }
+
+        .marker-label {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+            color: var(--text);
+            pointer-events: none;
+        }
+
+        /* ========== 房源列表 ========== */
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .property-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .property-count {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .sort-select {
+            padding: 8px 30px 8px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-family: var(--font);
+            background: var(--white);
+            color: var(--text);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%2394a3b8'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* ========== 房源卡片 ========== */
+        .property-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 62.5%;
+            overflow: hidden;
+        }
+
+        .card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .property-card:hover .card-image {
+            transform: scale(1.06);
+        }
+
+        /* 收藏按钮 */
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 5;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(4px);
+            color: #94a3b8;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.12);
+        }
+
+        .fav-btn.favorited {
+            color: #ef4444;
+            animation: heartBounce 0.4s ease;
+        }
+
+        @keyframes heartBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            60% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        /* 标签 */
+        .card-tags {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            z-index: 2;
+        }
+
+        .card-tag {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(37, 99, 235, 0.85);
+            color: white;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-tag.green {
+            background: rgba(16, 185, 129, 0.85);
+        }
+
+        .card-tag.orange {
+            background: rgba(245, 158, 11, 0.85);
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ef4444;
+        }
+
+        .card-price span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-address {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 无结果 */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .no-results .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .no-results p {
+            font-size: 1rem;
+        }
+
+        /* ========== 模态框 / 详情弹窗 ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            max-width: 720px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: var(--shadow);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        /* 图片轮播 */
+        .modal-carousel {
+            position: relative;
+            width: 100%;
+            padding-top: 56%;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .modal-carousel img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .modal-carousel img.active {
+            display: block;
+            animation: carouselFade 0.4s ease;
+        }
+
+        @keyframes carouselFade {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.85);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: var(--shadow);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: white;
+        }
+
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: white;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .modal-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ef4444;
+            margin-bottom: 4px;
+        }
+
+        .modal-price span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .modal-address {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .modal-meta-row {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-meta-item strong {
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .modal-section {
+            margin-bottom: 20px;
+        }
+
+        .modal-section h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .modal-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 8px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+        }
+
+        .facility-item .facility-icon {
+            color: var(--primary);
+        }
+
+        .modal-contact {
+            background: var(--primary-lighter);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-contact .contact-phone {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .modal-contact .contact-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            background: var(--text);
+            color: rgba(255,255,255,0.7);
+            padding: 40px 24px;
+            margin-top: 60px;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ========== 回到顶部 ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ========== Toast 提示 ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 3000;
+            box-shadow: var(--shadow-lg);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(-50%) translateY(0); }
+            to { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ========== 响应式设计 ========== */
+
+        /* 平板端 (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .property-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .property-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .navbar-nav {
+                display: none;
+            }
+
+            .navbar-nav.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                border-bottom: 1px solid var(--border);
+                padding: 12px 24px;
+                box-shadow: var(--shadow-lg);
+                gap: 4px;
+            }
+
+            .navbar-nav.open a {
+                padding: 12px 16px;
+                border-radius: var(--radius-sm);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .map-placeholder {
+                height: 220px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-group {
+                min-width: 100%;
+            }
+
+            .search-card {
+                padding: 20px;
+            }
+        }
+
+        /* 手机端 (< 640px) */
+        @media (max-width: 640px) {
+            .property-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .navbar-inner {
+                height: 56px;
+            }
+
+            .navbar-logo {
+                font-size: 1.2rem;
+            }
+
+            .navbar-logo .logo-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: 36px 16px 32px;
+            }
+
+            .hero-title {
+                font-size: 1.4rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .search-section {
+                margin-top: -20px;
+                padding: 0 12px;
+            }
+
+            .search-card {
+                padding: 16px;
+                border-radius: var(--radius);
+            }
+
+            .room-type-row {
+                gap: 6px;
+            }
+
+            .room-type-btn {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+
+            .content-wrapper {
+                padding: 24px 12px;
+            }
+
+            .map-placeholder {
+                height: 180px;
+            }
+
+            .modal-content {
+                max-height: 90vh;
+                border-radius: var(--radius-lg);
+            }
+
+            .modal-body {
+                padding: 16px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+
+            .card-body {
+                padding: 12px;
+            }
+
+            .card-price {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a class="navbar-logo" href="#">
+                <span class="logo-icon">&#x1F3E0;</span>
+                佐助在栖霞
+            </a>
+            <ul class="navbar-nav" id="navbarNav">
+                <li><a href="#home" class="active" data-nav="home">首页</a></li>
+                <li><a href="#property-list" data-nav="list">房源列表</a></li>
+                <li><a href="#about" data-nav="about">关于我们</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="btn btn-ghost favorites-badge" id="favoritesBtn" title="我的收藏">
+                    &#x2764; 我的收藏
+                    <span class="favorites-count" id="favoritesCount"></span>
+                </button>
+                <button class="btn btn-primary" id="publishBtn">+ 发布房源</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="菜单">&#x2630;</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== Hero 区域 ==================== -->
+    <section class="hero" id="home">
+        <h1 class="hero-title">南京栖霞 · 找到你的理想家</h1>
+        <p class="hero-subtitle">专注栖霞区真实房源 · 大学城/仙林湖/马群全覆盖 · 年轻人首选租房平台</p>
+    </section>
+
+    <!-- ==================== 搜索筛选区域 ==================== -->
+    <section class="search-section">
+        <div class="search-card">
+            <div class="search-row">
+                <div class="search-group" style="flex: 2; min-width: 200px;">
+                    <label>关键词搜索</label>
+                    <input type="text" class="search-input" id="searchKeyword" placeholder="输入小区名称或地址...">
+                </div>
+                <div class="search-group" style="flex: 1;">
+                    <label>区域</label>
+                    <select class="search-input" id="searchDistrict">
+                        <option value="">全部区域</option>
+                        <option value="栖霞区">栖霞区</option>
+                        <option value="玄武区">玄武区</option>
+                        <option value="鼓楼区">鼓楼区</option>
+                        <option value="秦淮区">秦淮区</option>
+                        <option value="建邺区">建邺区</option>
+                        <option value="雨花台区">雨花台区</option>
+                        <option value="江宁区">江宁区</option>
+                        <option value="浦口区">浦口区</option>
+                    </select>
+                </div>
+                <div class="search-group" style="flex: 1.5;">
+                    <label>租金范围（元/月）</label>
+                    <div class="price-range-row">
+                        <input type="number" class="search-input" id="priceMin" placeholder="最低价" min="0" step="100">
+                        <span>—</span>
+                        <input type="number" class="search-input" id="priceMax" placeholder="最高价" min="0" step="100">
+                    </div>
+                </div>
+            </div>
+            <div class="room-type-row" id="roomTypeGroup">
+                <button class="room-type-btn active" data-room="all">全部户型</button>
+                <button class="room-type-btn" data-room="studio">开间</button>
+                <button class="room-type-btn" data-room="1room">一室</button>
+                <button class="room-type-btn" data-room="2room">二室</button>
+                <button class="room-type-btn" data-room="3room">三室+</button>
+            </div>
+            <div class="search-actions">
+                <button class="btn btn-primary" id="searchBtn">&#x1F50D; 搜索房源</button>
+                <button class="btn btn-outline" id="resetBtn">&#x21BA; 重置条件</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 主内容区 ==================== -->
+    <main class="content-wrapper">
+
+        <!-- 地图示意 -->
+        <section class="map-section">
+            <div class="map-section-title">&#x1F4CD; 南京市区房源分布</div>
+            <div class="map-placeholder">
+                <div class="map-grid"></div>
+                <div class="map-roads">
+                    <div class="map-road map-road-h1"></div>
+                    <div class="map-road map-road-h2"></div>
+                    <div class="map-road map-road-v1"></div>
+                    <div class="map-road map-road-v2"></div>
+                    <div class="map-road map-road-v3"></div>
+                </div>
+                <span class="map-label map-label-tl">鼓楼区</span>
+                <span class="map-label map-label-tr">栖霞区 ⭐</span>
+                <span class="map-label map-label-bl">建邺区</span>
+                <span class="map-label map-label-br">江宁区</span>
+                <!-- 地图标记点 -->
+                <div class="map-marker" style="top: 25%; left: 52%;" data-district="栖霞区"><div class="marker-label">栖霞区 ⭐</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 32%; left: 38%;" data-district="玄武区"><div class="marker-label">玄武区</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 22%; left: 70%;" data-district="栖霞区"><div class="marker-label">仙林大学城</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 36%; left: 58%;" data-district="栖霞区"><div class="marker-label">马群</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 40%; left: 22%;" data-district="鼓楼区"><div class="marker-label">鼓楼区</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 48%; left: 35%;" data-district="秦淮区"><div class="marker-label">秦淮区</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 55%; left: 28%;" data-district="建邺区"><div class="marker-label">建邺区</div><div class="marker-dot"></div></div>
+                <div class="map-marker" style="top: 65%; left: 48%;" data-district="江宁区"><div class="marker-label">江宁区</div><div class="marker-dot"></div></div>
+            </div>
+        </section>
+
+        <!-- 房源列表 -->
+        <section id="property-list">
+            <div class="property-header">
+                <h2>&#x1F3D8; 精选房源 <span class="property-count" id="propertyCount"></span></h2>
+                <select class="sort-select" id="sortSelect">
+                    <option value="default">默认排序</option>
+                    <option value="price-asc">租金从低到高</option>
+                    <option value="price-desc">租金从高到低</option>
+                    <option value="area-desc">面积从大到小</option>
+                </select>
+            </div>
+            <div class="property-grid" id="propertyGrid">
+                <!-- JS 动态渲染 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 详情弹窗（模态框） ==================== -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal-content" id="modalContent">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-carousel" id="modalCarousel">
+                <!-- JS 动态渲染图片 -->
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- JS 动态渲染内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="footer" id="about">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">&#x1F3E0; 佐助在栖霞</div>
+                <div class="footer-copy" style="margin-top: 6px;">&copy; 2026 佐助在栖霞 All Rights Reserved</div>
+            </div>
+            <div class="footer-links">
+                <a>关于我们</a>
+                <a>用户协议</a>
+                <a>隐私政策</a>
+                <a>帮助中心</a>
+                <a>联系我们：400-888-6666</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 回到顶部 ==================== -->
+    <button class="back-to-top" id="backToTop" title="回到顶部">&#x2191;</button>
+
+    <!-- ==================== Toast 容器 ==================== -->
+    <div id="toastContainer"></div>
+
+    <script>
+        /* ================================================================
+         *  乐居租房 - 主脚本
+         * ================================================================ */
+
+        // ======================== 虚拟房源数据 ========================
+        const propertiesData = [
+            {
+                id: 1,
+                title: '仙林大学城青年公寓 · 精装两居',
+                address: '南京市栖霞区仙林大学城文苑路青年公寓 3号楼 1106室',
+                district: '栖霞区',
+                price: 2800,
+                roomType: '2room',
+                roomTypeLabel: '两室一厅',
+                area: 72,
+                floor: '11/18层',
+                orientation: '朝南',
+                tags: ['近地铁', '拎包入住'],
+                description: '青年公寓位于仙林大学城核心区域，紧邻地铁2号线学则路站，步行仅需3分钟。周边南京大学、南京师范大学等高校环绕，学术氛围浓厚。小区绿化率高，安保24小时。本房源两室一厅精装修，家具家电齐全拎包入住，客厅带阳台采光极好。楼下有苏果超市、金鹰湖滨天地，生活配套成熟。',
+                facilities: ['WiFi', '空调', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '微波炉', '书桌'],
+                contact: '13813812345',
+                images: [
+                    'https://picsum.photos/720/400?random=101',
+                    'https://picsum.photos/720/400?random=102',
+                    'https://picsum.photos/720/400?random=103'
+                ]
+            },
+            {
+                id: 2,
+                title: '马群地铁口 · 温馨一居室',
+                address: '南京市栖霞区马群街道中山门大街马群花园城 5号楼 805室',
+                district: '栖霞区',
+                price: 2200,
+                roomType: '1room',
+                roomTypeLabel: '一室一厅',
+                area: 48,
+                floor: '8/15层',
+                orientation: '朝南',
+                tags: ['近地铁', '押一付一'],
+                description: '马群花园城地处地铁2号线和S6号线马群站交汇处，双地铁交通极为便利。小区紧邻招商花园城购物中心，楼下就是大型超市和美食广场。本房源一室一厅，方正实用，2019年交付次新房，装修简约清爽。卧室朝南日照充足，厨房独立，卫生间干湿分离。适合在徐庄软件园或麒麟科创园上班的白领。',
+                facilities: ['WiFi', '空调', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电磁炉', '独立卫浴'],
+                contact: '13913926789',
+                images: [
+                    'https://picsum.photos/720/400?random=201',
+                    'https://picsum.photos/720/400?random=202',
+                    'https://picsum.photos/720/400?random=203'
+                ]
+            },
+            {
+                id: 3,
+                title: '迈皋桥商圈 · 大三居家庭房',
+                address: '南京市栖霞区迈皋桥街道和燕路万科金域缇香 2号楼 1602室',
+                district: '栖霞区',
+                price: 4200,
+                roomType: '3room',
+                roomTypeLabel: '三室两厅',
+                area: 115,
+                floor: '16/30层',
+                orientation: '南北通透',
+                tags: ['拎包入住', '近地铁', '万科物业'],
+                description: '万科金域缇香位于迈皋桥商圈核心，紧邻地铁1号线迈皋桥站。迈皋桥是栖霞区最成熟的商圈之一，周边有万谷慧生活广场、沃尔玛、省中西医结合医院等配套设施。本房源三室两厅两卫，万科品质精装，南北通透，全屋品牌家电和中央空调。主卧带独立卫生间和衣帽间，客厅连通大阳台。小区物业服务好，适合家庭长租。',
+                facilities: ['WiFi', '中央空调', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '洗碗机', '智能门锁', '浴缸'],
+                contact: '13713734567',
+                images: [
+                    'https://picsum.photos/720/400?random=301',
+                    'https://picsum.photos/720/400?random=302',
+                    'https://picsum.photos/720/400?random=303'
+                ]
+            },
+            {
+                id: 4,
+                title: '燕子矶滨江 · 全新两居江景房',
+                address: '南京市栖霞区燕子矶新城燕城大道滨江花园 8号楼 2203室',
+                district: '栖霞区',
+                price: 3200,
+                roomType: '2room',
+                roomTypeLabel: '两室一厅',
+                area: 85,
+                floor: '22/32层',
+                orientation: '朝南',
+                tags: ['全新装修', '江景房'],
+                description: '滨江花园位于燕子矶新城滨江核心区，2023年交付的次新小区，高层可俯瞰长江美景。燕子矶新城是栖霞区重点发展的滨江区域，规划有地铁1号线北延线和6号线。本房源两室一厅，全新精装修未入住过，全屋环保材料，配全新品牌家电。客厅和主卧均有大落地窗，采光一流。小区配游泳池和儿童乐园。',
+                facilities: ['WiFi', '中央空调', '新风系统', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '智能门锁'],
+                contact: '13613678901',
+                images: [
+                    'https://picsum.photos/720/400?random=401',
+                    'https://picsum.photos/720/400?random=402',
+                    'https://picsum.photos/720/400?random=403'
+                ]
+            },
+            {
+                id: 5,
+                title: '尧化门 · 高性价比开间',
+                address: '南京市栖霞区尧化街道尧佳路青年公社 B栋 406室',
+                district: '栖霞区',
+                price: 1400,
+                roomType: 'studio',
+                roomTypeLabel: '开间',
+                area: 30,
+                floor: '4/11层',
+                orientation: '朝南',
+                tags: ['押一付一', '拎包入住', '超低价'],
+                description: '青年公社位于尧化门生活区，周边有尧化门集贸市场和各类餐饮小店，生活成本低廉。距离在建地铁7号线尧化门站约800米，公交线路丰富。本房源为精致开间，麻雀虽小五脏俱全，独立卫生间、迷你厨房，配有空调、热水器、冰箱等基础家电。租金便宜押一付一，物业费低。特别适合刚毕业预算有限的大学生和职场新人。',
+                facilities: ['WiFi', '空调', '冰箱', '热水器', '衣柜', '书桌', '独立卫浴'],
+                contact: '13513545678',
+                images: [
+                    'https://picsum.photos/720/400?random=501',
+                    'https://picsum.photos/720/400?random=502',
+                    'https://picsum.photos/720/400?random=503'
+                ]
+            },
+            {
+                id: 6,
+                title: '仙林湖畔 · 花园洋房两居',
+                address: '南京市栖霞区仙林湖路仙林湖畔花园 12号楼 302室',
+                district: '栖霞区',
+                price: 3500,
+                roomType: '2room',
+                roomTypeLabel: '两室一厅',
+                area: 90,
+                floor: '3/7层',
+                orientation: '南北通透',
+                tags: ['环境优美', '近地铁', '花园洋房'],
+                description: '仙林湖畔花园毗邻仙林湖公园，步行5分钟即达仙林湖景区，生态环境一流。小区为低密度花园洋房，容积率仅1.5，居住舒适度高。距离地铁2号线经天路站和4号线仙林湖站均约1公里。本房源两室一厅，南北通透双阳台，精装修带地暖。主卧带飘窗可观小区花园景观，次卧朝北可作书房。周边有万达茂商业综合体。',
+                facilities: ['WiFi', '地暖', '空调', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '微波炉', '智能门锁'],
+                contact: '15815856789',
+                images: [
+                    'https://picsum.photos/720/400?random=601',
+                    'https://picsum.photos/720/400?random=602',
+                    'https://picsum.photos/720/400?random=603'
+                ]
+            },
+            {
+                id: 7,
+                title: '玄武湖畔 · 精装一居室',
+                address: '南京市玄武区锁金村街道龙蟠路湖景公寓 3号楼 1508室',
+                district: '玄武区',
+                price: 3800,
+                roomType: '1room',
+                roomTypeLabel: '一室一厅',
+                area: 55,
+                floor: '15/24层',
+                orientation: '朝东',
+                tags: ['湖景房', '近地铁'],
+                description: '湖景公寓紧邻玄武湖公园，步行5分钟即到玄武湖环湖路，早晨可环湖跑步健身。距离地铁3号线南京林业大学·新庄站约600米。周边有南京林业大学和南京站，交通便利。本房源一室一厅，朝东清晨阳光充足，客厅可远眺紫金山。精装修配品牌家电，独立厨房和卫生间。下楼就有苏果便利店和各类小吃。距离栖霞区仅需地铁两站。',
+                facilities: ['WiFi', '空调', '洗衣机', '冰箱', '热水器', '暖气', '衣柜', '沙发', '电视', '书桌'],
+                contact: '13813890123',
+                images: [
+                    'https://picsum.photos/720/400?random=701',
+                    'https://picsum.photos/720/400?random=702',
+                    'https://picsum.photos/720/400?random=703'
+                ]
+            },
+            {
+                id: 8,
+                title: '新街口德基旁 · 高端一居',
+                address: '南京市秦淮区新街口街道中山南路金陵公寓 1号楼 2806室',
+                district: '秦淮区',
+                price: 4500,
+                roomType: '1room',
+                roomTypeLabel: '一室一厅',
+                area: 58,
+                floor: '28/38层',
+                orientation: '朝南',
+                tags: ['豪华装修', '市中心', '近地铁'],
+                description: '金陵公寓位于南京市中心新街口商圈，楼下就是德基广场、新百、中央商场等顶级商业。地铁1号线和2号线新街口站步行仅3分钟，通达全城。本房源一室一厅，位于28层全景落地窗，可俯瞰新街口城市天际线。豪华精装修，全屋实木家具和进口家电。小区有24小时管家服务和智能安防系统。适合追求品质生活的都市精英。',
+                facilities: ['WiFi', '中央空调', '新风系统', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '洗碗机', '智能家居'],
+                contact: '13913901234',
+                images: [
+                    'https://picsum.photos/720/400?random=801',
+                    'https://picsum.photos/720/400?random=802',
+                    'https://picsum.photos/720/400?random=803'
+                ]
+            },
+            {
+                id: 9,
+                title: '鼓楼龙江 · 三居学区陪读房',
+                address: '南京市鼓楼区龙江街道草场门大街龙江花园 6号楼 901室',
+                district: '鼓楼区',
+                price: 5000,
+                roomType: '3room',
+                roomTypeLabel: '三室两厅',
+                area: 125,
+                floor: '9/18层',
+                orientation: '南北通透',
+                tags: ['学区房', '拎包入住', '近地铁'],
+                description: '龙江花园位于鼓楼龙江核心区，周边有芳草园小学、金陵汇文学校、南京二十九中等一流教育资源，是南京顶尖学区地段。距离地铁4号线龙江站步行约8分钟。本房源三室两厅两卫，面积125㎡得房率高，南北通透全明户型。精装修保养好，主卧带独立卫生间。小区安静整洁，物业管理规范。适合陪读家庭或企业高管长租，距栖霞约15分钟车程。',
+                facilities: ['WiFi', '空调', '洗衣机', '冰箱', '热水器', '暖气', '衣柜', '沙发', '电视', '微波炉', '浴缸'],
+                contact: '13713756789',
+                images: [
+                    'https://picsum.photos/720/400?random=901',
+                    'https://picsum.photos/720/400?random=902',
+                    'https://picsum.photos/720/400?random=903'
+                ]
+            },
+            {
+                id: 10,
+                title: '江宁大学城 · 精致一居青年房',
+                address: '南京市江宁区秣陵街道文鼎广场青年公寓 A栋 1005室',
+                district: '江宁区',
+                price: 2000,
+                roomType: '1room',
+                roomTypeLabel: '一室一厅',
+                area: 42,
+                floor: '10/22层',
+                orientation: '朝南',
+                tags: ['近地铁', '押一付一', '拎包入住'],
+                description: '青年公寓位于江宁大学城文鼎广场旁，周边东南大学、南京航空航天大学等高校林立。紧邻地铁1号线南京交院站，步行仅需2分钟。楼下就是文鼎广场商业街，有电影院、超市、各类餐饮，生活极其便利。本房源一室一厅，现代简约装修，家具家电齐全拎包入住。朝南带飘窗，独立卫浴和厨房。适合在江宁上班或高校就读的年轻人。',
+                facilities: ['WiFi', '空调', '洗衣机', '冰箱', '热水器', '衣柜', '沙发', '电视', '微波炉'],
+                contact: '18518567890',
+                images: [
+                    'https://picsum.photos/720/400?random=1001',
+                    'https://picsum.photos/720/400?random=1002',
+                    'https://picsum.photos/720/400?random=1003'
+                ]
+            }
+        ];
+
+        // ======================== 全局状态 ========================
+        let favorites = JSON.parse(localStorage.getItem('leju_favorites') || '[]');
+        let filteredProperties = [...propertiesData];
+        let currentSort = 'default';
+        let activeRoomType = 'all';
+
+        // ======================== DOM 引用 ========================
+        const propertyGrid = document.getElementById('propertyGrid');
+        const propertyCount = document.getElementById('propertyCount');
+        const searchKeyword = document.getElementById('searchKeyword');
+        const searchDistrict = document.getElementById('searchDistrict');
+        const priceMin = document.getElementById('priceMin');
+        const priceMax = document.getElementById('priceMax');
+        const sortSelect = document.getElementById('sortSelect');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const roomTypeGroup = document.getElementById('roomTypeGroup');
+        const favoritesCount = document.getElementById('favoritesCount');
+        const favoritesBtn = document.getElementById('favoritesBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalContent = document.getElementById('modalContent');
+        const modalCarousel = document.getElementById('modalCarousel');
+        const modalBody = document.getElementById('modalBody');
+        const backToTop = document.getElementById('backToTop');
+        const menuToggle = document.getElementById('menuToggle');
+        const navbarNav = document.getElementById('navbarNav');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // ======================== Toast 提示 ========================
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        // ======================== 收藏功能 ========================
+        function toggleFavorite(propertyId, e) {
+            e.stopPropagation();
+            const idx = favorites.indexOf(propertyId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('已取消收藏');
+            } else {
+                favorites.push(propertyId);
+                showToast('已加入收藏');
+            }
+            localStorage.setItem('leju_favorites', JSON.stringify(favorites));
+            updateFavoritesUI();
+            renderProperties(filteredProperties);
+        }
+
+        function updateFavoritesUI() {
+            if (favorites.length > 0) {
+                favoritesCount.textContent = favorites.length;
+            } else {
+                favoritesCount.textContent = '';
+            }
+        }
+
+        // ======================== 房源筛选 ========================
+        function filterProperties() {
+            const keyword = searchKeyword.value.trim().toLowerCase();
+            const district = searchDistrict.value;
+            const min = parseFloat(priceMin.value) || 0;
+            const max = parseFloat(priceMax.value) || Infinity;
+
+            let result = propertiesData.filter(prop => {
+                // 关键词模糊匹配（标题或地址）
+                if (keyword && !prop.title.toLowerCase().includes(keyword) && !prop.address.toLowerCase().includes(keyword)) {
+                    return false;
+                }
+                // 区域筛选
+                if (district && prop.district !== district) {
+                    return false;
+                }
+                // 租金范围
+                if (prop.price < min || prop.price > max) {
+                    return false;
+                }
+                // 户型筛选
+                if (activeRoomType !== 'all' && prop.roomType !== activeRoomType) {
+                    return false;
+                }
+                return true;
+            });
+
+            // 排序
+            result = sortProperties(result, currentSort);
+            return result;
+        }
+
+        function sortProperties(props, sortType) {
+            const sorted = [...props];
+            switch (sortType) {
+                case 'price-asc':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'area-desc':
+                    sorted.sort((a, b) => b.area - a.area);
+                    break;
+                default:
+                    break;
+            }
+            return sorted;
+        }
+
+        function applyFilterAndRender() {
+            filteredProperties = filterProperties();
+            renderProperties(filteredProperties);
+            propertyCount.textContent = `（共 ${filteredProperties.length} 套）`;
+        }
+
+        // ======================== 渲染房源卡片 ========================
+        function renderProperties(properties) {
+            if (properties.length === 0) {
+                propertyGrid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">&#x1F50D;</div>
+                        <p>没有找到匹配的房源</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">试试调整筛选条件或更换关键词</p>
+                    </div>
+                `;
+                return;
+            }
+
+            propertyGrid.innerHTML = properties.map((prop, index) => {
+                const isFav = favorites.includes(prop.id);
+                const imgUrl = `https://picsum.photos/400/250?random=${prop.id}${index}`;
+                const tagsHTML = prop.tags.map(tag => {
+                    let tagClass = '';
+                    if (tag === '近地铁') tagClass = 'green';
+                    if (tag === '豪华装修' || tag === '全新装修') tagClass = 'orange';
+                    return `<span class="card-tag ${tagClass}">${tag}</span>`;
+                }).join('');
+
+                return `
+                    <div class="property-card" data-id="${prop.id}" onclick="openDetail(${prop.id})">
+                        <div class="card-image-wrapper">
+                            <img class="card-image" src="${imgUrl}" alt="${prop.title}" loading="lazy">
+                            <button class="fav-btn ${isFav ? 'favorited' : ''}" onclick="toggleFavorite(${prop.id}, event)" title="${isFav ? '取消收藏' : '加入收藏'}">
+                                ${isFav ? '&#x2764;' : '&#x2661;'}
+                            </button>
+                            <div class="card-tags">${tagsHTML}</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-price">&yen;${prop.price.toLocaleString()}<span>/月</span></div>
+                            <div class="card-title">${prop.title}</div>
+                            <div class="card-address">&#x1F4CD; ${prop.address}</div>
+                            <div class="card-meta">
+                                <span>&#x1F3E0; ${prop.roomTypeLabel}</span>
+                                <span>&#x1F4CF; ${prop.area}㎡</span>
+                                <span>&#x1F311; ${prop.orientation}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ======================== 详情弹窗 ========================
+        function openDetail(propertyId) {
+            const prop = propertiesData.find(p => p.id === propertyId);
+            if (!prop) return;
+
+            // 渲染图片轮播
+            modalCarousel.innerHTML = prop.images.map((img, idx) => `
+                <img src="${img}" alt="${prop.title} - 图片${idx + 1}" class="${idx === 0 ? 'active' : ''}" data-carousel-idx="${idx}">
+            `).join('') + `
+                <button class="carousel-btn prev" onclick="carouselPrev(event)">&#x2039;</button>
+                <button class="carousel-btn next" onclick="carouselNext(event)">&#x203A;</button>
+                <div class="carousel-dots">
+                    ${prop.images.map((_, idx) => `
+                        <button class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="carouselGoTo(${idx}, event)"></button>
+                    `).join('')}
+                </div>
+            `;
+
+            // 配套设施
+            const facilitiesHTML = prop.facilities.map(f => {
+                const icon = getFacilityIcon(f);
+                return `<div class="facility-item"><span class="facility-icon">${icon}</span>${f}</div>`;
+            }).join('');
+
+            // 渲染详情内容
+            modalBody.innerHTML = `
+                <div class="modal-price">&yen;${prop.price.toLocaleString()}<span>/月</span></div>
+                <div class="modal-title">${prop.title}</div>
+                <div class="modal-address">&#x1F4CD; ${prop.address}</div>
+                <div class="modal-meta-row">
+                    <div class="modal-meta-item"><strong>${prop.roomTypeLabel}</strong>户型</div>
+                    <div class="modal-meta-item"><strong>${prop.area}㎡</strong>面积</div>
+                    <div class="modal-meta-item"><strong>${prop.orientation}</strong>朝向</div>
+                    <div class="modal-meta-item"><strong>${prop.floor}</strong>楼层</div>
+                </div>
+                <div class="modal-section">
+                    <h4>&#x1F4DD; 房源描述</h4>
+                    <div class="modal-description">${prop.description}</div>
+                </div>
+                <div class="modal-section">
+                    <h4>&#x1F6E0; 配套设施</h4>
+                    <div class="facilities-grid">${facilitiesHTML}</div>
+                </div>
+                <div class="modal-section">
+                    <h4>&#x1F4DE; 联系方式</h4>
+                    <div class="modal-contact">
+                        <div>
+                            <div class="contact-phone">${prop.contact}</div>
+                            <div class="contact-hint">联系时请说明来自乐居租房</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 重置轮播索引
+            modalContent.dataset.currentSlide = '0';
+            modalContent.dataset.totalSlides = String(prop.images.length);
+
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // 轮播功能
+        function getCurrentSlide() {
+            return parseInt(modalContent.dataset.currentSlide || '0');
+        }
+
+        function getTotalSlides() {
+            return parseInt(modalContent.dataset.totalSlides || '1');
+        }
+
+        function setSlide(idx) {
+            const total = getTotalSlides();
+            if (idx < 0) idx = total - 1;
+            if (idx >= total) idx = 0;
+            modalContent.dataset.currentSlide = String(idx);
+
+            const images = modalCarousel.querySelectorAll('img');
+            const dots = modalCarousel.querySelectorAll('.carousel-dot');
+            images.forEach((img, i) => img.classList.toggle('active', i === idx));
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+        }
+
+        function carouselPrev(e) {
+            e.stopPropagation();
+            setSlide(getCurrentSlide() - 1);
+        }
+
+        function carouselNext(e) {
+            e.stopPropagation();
+            setSlide(getCurrentSlide() + 1);
+        }
+
+        function carouselGoTo(idx, e) {
+            e.stopPropagation();
+            setSlide(idx);
+        }
+
+        // 辅助：设施图标映射
+        function getFacilityIcon(facility) {
+            const map = {
+                'WiFi': '&#x1F4F6;',
+                '空调': '&#x2744;',
+                '中央空调': '&#x2744;',
+                '地暖': '&#x1F321;',
+                '新风系统': '&#x1F32C;',
+                '洗衣机': '&#x1F9FA;',
+                '洗衣机（公共）': '&#x1F9FA;',
+                '冰箱': '&#x1F9CA;',
+                '热水器': '&#x1F6BF;',
+                '暖气': '&#x1F321;',
+                '衣柜': '&#x1F6CE;',
+                '书桌': '&#x1F4DA;',
+                '沙发': '&#x1F6CB;',
+                '电视': '&#x1F4FA;',
+                '洗碗机': '&#x1F37D;',
+                '烤箱': '&#x1F950;',
+                '微波炉': '&#x1F95F;',
+                '智能门锁': '&#x1F511;',
+                '智能家居': '&#x1F3E0;',
+                '电磁炉': '&#x1F525;',
+                '独立卫浴': '&#x1F6C1;',
+                '浴缸': '&#x1F6C1;',
+                '衣帽间': '&#x1F45A;'
+            };
+            return map[facility] || '&#x2714;';
+        }
+
+        // ======================== 事件绑定 ========================
+
+        // 关闭弹窗
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
+                closeModal();
+            }
+        });
+
+        // 搜索
+        searchBtn.addEventListener('click', applyFilterAndRender);
+
+        // 回车搜索
+        [searchKeyword, priceMin, priceMax].forEach(el => {
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') applyFilterAndRender();
+            });
+        });
+        searchDistrict.addEventListener('change', applyFilterAndRender);
+
+        // 重置
+        resetBtn.addEventListener('click', function() {
+            searchKeyword.value = '';
+            searchDistrict.value = '';
+            priceMin.value = '';
+            priceMax.value = '';
+            activeRoomType = 'all';
+            currentSort = 'default';
+            sortSelect.value = 'default';
+            // 重置户型按钮
+            roomTypeGroup.querySelectorAll('.room-type-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.room === 'all');
+            });
+            applyFilterAndRender();
+        });
+
+        // 户型筛选按钮
+        roomTypeGroup.addEventListener('click', function(e) {
+            const btn = e.target.closest('.room-type-btn');
+            if (!btn) return;
+            roomTypeGroup.querySelectorAll('.room-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeRoomType = btn.dataset.room;
+            applyFilterAndRender();
+        });
+
+        // 排序
+        sortSelect.addEventListener('change', function() {
+            currentSort = this.value;
+            applyFilterAndRender();
+        });
+
+        // 我的收藏按钮
+        favoritesBtn.addEventListener('click', function() {
+            const favProps = propertiesData.filter(p => favorites.includes(p.id));
+            filteredProperties = favProps;
+            renderProperties(favProps);
+            propertyCount.textContent = `（我的收藏 · 共 ${favProps.length} 套）`;
+            // 滚动到房源列表
+            document.getElementById('property-list').scrollIntoView({ behavior: 'smooth' });
+
+            if (favProps.length === 0) {
+                showToast('还没有收藏房源哦，快去看看吧');
+            }
+        });
+
+        // 导航链接点击
+        navbarNav.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (!link) return;
+            e.preventDefault();
+            const nav = link.dataset.nav;
+            // 更新激活状态
+            navbarNav.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+
+            if (nav === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (nav === 'list') {
+                document.getElementById('property-list').scrollIntoView({ behavior: 'smooth' });
+            } else if (nav === 'about') {
+                document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+            }
+            // 关闭移动端菜单
+            navbarNav.classList.remove('open');
+        });
+
+        // 移动端菜单切换
+        menuToggle.addEventListener('click', function() {
+            navbarNav.classList.toggle('open');
+        });
+
+        // 点击页面其他位置关闭移动端菜单
+        document.addEventListener('click', function(e) {
+            if (!navbarNav.contains(e.target) && e.target !== menuToggle && !menuToggle.contains(e.target)) {
+                navbarNav.classList.remove('open');
+            }
+        });
+
+        // 地图标记点击联动筛选
+        document.querySelectorAll('.map-marker').forEach(marker => {
+            marker.addEventListener('click', function() {
+                const district = this.dataset.district;
+                searchDistrict.value = district;
+                applyFilterAndRender();
+                document.getElementById('property-list').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 回到顶部
+        function updateBackToTop() {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', updateBackToTop);
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 发布房源按钮
+        document.getElementById('publishBtn').addEventListener('click', function() {
+            showToast('发布房源功能即将上线，敬请期待！');
+        });
+
+        // ======================== 初始化 ========================
+        function init() {
+            updateFavoritesUI();
+            applyFilterAndRender();
+            updateBackToTop();
+        }
+
+        init();
+
+        console.log('&#x1F3E0; 乐居租房 · 南京栖霞区已就绪！');
+        console.log(`   共加载 ${propertiesData.length} 套房源数据`);
+        console.log(`   收藏 ${favorites.length} 套房源`);
+    </script>
+
+</body>
+</html>

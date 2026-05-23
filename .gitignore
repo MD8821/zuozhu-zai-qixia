@@ -1,0 +1,16 @@
+# 不需要上传的文件
+deploy/
+*.db
+*.dll
+*.exe
+QQ/
+Trae/
+FileRecv/
+解决压缩失败/
+*.psd
+*.ai
+混剪.mp4
+北境.psd
+小狗1.ai
+黄金比例如意纹流程图.ai
+debug.log
