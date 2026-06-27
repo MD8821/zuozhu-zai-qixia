@@ -1,0 +1,7 @@
+*
+!index.html
+!.gitignore
+!video-portfolio/
+!video-portfolio/index.html
+!video-portfolio/videos/
+video-portfolio/videos/*.mp4

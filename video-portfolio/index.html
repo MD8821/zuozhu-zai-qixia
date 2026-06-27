@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff1493">
+    <meta http-equiv="Cache-Control" content="public, max-age=31536000">
+    <title>AI漫剧作品集</title>
+    <link rel="preconnect" href="videos/" crossorigin>
+    <style>
+        /* ========== 全局变量 ========== */
+        :root {
+            --pink-light: #fff0f5;
+            --pink: #ffb6c1;
+            --pink-dark: #ff69b4;
+            --pink-deeper: #ff1493;
+            --purple-light: #f3e5f5;
+            --purple: #ce93d8;
+            --purple-dark: #ab47bc;
+            --white: #ffffff;
+            --text: #4a2040;
+            --text-light: #8b5e83;
+            --text-muted: #b8869b;
+            --shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+            --shadow-hover: 0 8px 30px rgba(255, 105, 180, 0.25);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--purple-light) 50%, var(--pink-light) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(206, 147, 216, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, -2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* 减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            body::before { animation: none; }
+            .hero-avatar { animation: none; }
+        }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 182, 193, 0.3);
+            padding: 0 24px;
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .navbar-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--pink-deeper);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-logo .logo-icon {
+            font-size: 1.6rem;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .navbar-nav a:hover,
+        .navbar-nav a.active {
+            color: var(--pink-deeper);
+            background: var(--pink-light);
+        }
+
+        /* ========== Hero区域 ========== */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+            animation: avatarPulse 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3); }
+            50% { box-shadow: 0 8px 40px rgba(255, 105, 180, 0.5); }
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--pink-deeper), var(--purple-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-deeper);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== 内容区 ========== */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 分类标签 */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 10px 24px;
+            border: 2px solid var(--pink);
+            border-radius: 50px;
+            background: var(--white);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-tab:hover {
+            border-color: var(--pink-dark);
+            color: var(--pink-dark);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+            border-color: transparent;
+            color: var(--white);
+        }
+
+        /* 视频网格 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* 视频卡片 */
+        .video-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--pink);
+        }
+
+        .video-thumb {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+            overflow: hidden;
+        }
+
+        .video-thumb img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .video-thumb img.loaded {
+            opacity: 1;
+        }
+
+        .video-card:hover .video-thumb img {
+            transform: scale(1.08);
+        }
+
+        /* 加载动画 */
+        .thumb-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f3e5f5 100%);
+            z-index: 1;
+        }
+
+        .thumb-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            border-top-color: var(--pink-deeper);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 占位符样式 */
+        .thumb-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f3e5f5 100%);
+            z-index: 1;
+        }
+
+        .thumb-placeholder .placeholder-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            opacity: 0.5;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .thumb-placeholder .placeholder-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        .thumb-placeholder .placeholder-badge {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--pink-deeper);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .video-card:hover .play-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .badge-ai {
+            background: linear-gradient(135deg, var(--purple-dark), var(--pink-deeper));
+        }
+
+        .badge-edit {
+            background: linear-gradient(135deg, #ff9a56, #ff6b6b);
+        }
+
+        .badge-h5 {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        /* H5创作卡片 - 更大更突出 */
+        .video-card.h5-card {
+            grid-column: span 2;
+            border: 2px solid rgba(67, 233, 123, 0.3);
+        }
+
+        .video-card.h5-card .video-thumb {
+            padding-top: 45%;
+            background: linear-gradient(135deg, #e8f8f0, #d4f5e9);
+        }
+
+        .video-card.h5-card .video-info {
+            padding: 20px;
+        }
+
+        .video-card.h5-card .video-title {
+            font-size: 1.1rem;
+        }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        .video-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .video-category {
+            padding: 3px 10px;
+            background: var(--pink-light);
+            border-radius: 50px;
+            color: var(--pink-deeper);
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        /* ========== 关于我 ========== */
+        .about-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: 60px;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .about-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-deeper);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: var(--pink-light);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skill-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ========== 联系方式 ========== */
+        .contact-section {
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 40px;
+        }
+
+        .contact-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--pink-deeper);
+            margin-bottom: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            color: var(--pink-deeper);
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== 视频弹窗 ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-video-wrapper {
+            width: 100%;
+            padding-top: 56.25%;
+            position: relative;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+        }
+
+        .modal-video-wrapper video,
+        .modal-video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-info {
+            padding: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--pink);
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 900px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-card.h5-card {
+                grid-column: span 1;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero {
+                padding: 48px 16px 40px;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .navbar-nav {
+                display: none;
+            }
+            .hero-stats {
+                gap: 24px;
+            }
+            .about-section {
+                padding: 24px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a class="navbar-logo" href="#">
+                <span class="logo-icon">🌸</span>
+                视频作品集
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="#works" class="active">作品集</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="hero-avatar"><img src="videos/头像.jpg" alt="头像"></div>
+        <h1>不爱喝水的鱼蛋</h1>
+        <p class="hero-subtitle">用AI技术讲述动人故事 ✨</p>
+        <p class="hero-desc">
+            热爱AI漫剧创作，擅长将AI生成技术与传统剪辑相结合，打造独特的视觉叙事体验。
+            每一个作品都是对故事与美学的探索。
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">13</div>
+                <div class="stat-label">原创作品</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5+6+2</div>
+                <div class="stat-label">AI·剪辑·H5</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">创作热情</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容区 -->
+    <main class="content" id="works">
+
+        <!-- 分类标签 -->
+        <div class="category-tabs">
+            <button class="category-tab active" data-filter="all">全部作品</button>
+            <button class="category-tab" data-filter="ai">AI生成</button>
+            <button class="category-tab" data-filter="edit">自主剪辑</button>
+            <button class="category-tab" data-filter="h5">H5创作</button>
+        </div>
+        <h5 style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-bottom:32px;">用镜头记录每一个心动瞬间</h5>
+
+        <!-- 视频网格 -->
+        <div class="video-grid" id="videoGrid">
+            <!-- JS动态渲染 -->
+        </div>
+
+        <!-- 关于我 -->
+        <section class="about-section" id="about">
+            <h2 class="about-title">🌸 关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        你好！我是一名热爱AI漫剧创作的创作者。我相信AI技术能够为故事讲述带来全新的可能性，
+                        让每个人都能成为自己故事的导演。
+                    </p>
+                    <p>
+                        在这个作品集中，你可以看到我使用AI生成工具和自己剪辑技术创作的各种漫剧作品。
+                        从奇幻冒险到日常治愈，每个作品都承载着我对视觉叙事的理解和热爱。
+                    </p>
+                    <p>
+                        期待与更多志同道合的朋友交流，一起探索AI漫剧的无限可能！💕
+                    </p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-item"><span class="skill-icon">🤖</span> AI图像生成</div>
+                    <div class="skill-item"><span class="skill-icon"></span> 视频剪辑</div>
+                    <div class="skill-item"><span class="skill-icon">✍️</span> 剧本创作</div>
+                    <div class="skill-item"><span class="skill-icon">🎨</span> 视觉设计</div>
+                    <div class="skill-item"><span class="skill-icon">🎵</span> 配乐选曲</div>
+                    <div class="skill-item"><span class="skill-icon">💡</span> 创意策划</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="contact-section" id="contact">
+            <h2 class="contact-title"> 联系我</h2>
+            <div class="contact-links">
+                <a class="contact-link" href="#">
+                    <span></span> 微信
+                </a>
+                <a class="contact-link" href="#">
+                    <span>📧</span> 邮箱
+                </a>
+                <a class="contact-link" href="#">
+                    <span></span> 抖音
+                </a>
+                <a class="contact-link" href="#">
+                    <span>📺</span> B站
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>🌸 AI漫剧作品集 · 用心创作每一个故事 · 2026</p>
+    </footer>
+
+    <!-- 视频弹窗 -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal-content" style="position: relative;">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-video-wrapper" id="modalVideoWrapper">
+                <!-- JS动态渲染 -->
+            </div>
+            <div class="modal-info" id="modalInfo">
+                <!-- JS动态渲染 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 视频数据 ====================
+        const videosData=[{id:1,title:'AI漫剧作品 01',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'0:00',thumbnail:'',videoSrc:'videos/01ai创作.mp4',badge:'ai'},{id:2,title:'AI漫剧作品 02',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'0:00',thumbnail:'',videoSrc:'videos/02ai创作.mp4',badge:'ai'},{id:3,title:'AI漫剧作品 03',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'0:00',thumbnail:'',videoSrc:'videos/03ai创作.mp4',badge:'ai'},{id:4,title:'AI漫剧作品 04',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'0:00',thumbnail:'videos/04ai创作.png',videoSrc:'videos/04ai创作.mp4',badge:'ai',thumbTime:4},{id:5,title:'AI漫剧作品 05',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'0:00',thumbnail:'',videoSrc:'videos/05ai创作.mp4',badge:'ai'},{id:6,title:'自主剪辑作品 01',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/06.mp4',badge:'edit'},{id:7,title:'自主剪辑作品 02',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/07.mp4',badge:'edit'},{id:8,title:'自主剪辑作品 03',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/09.png',videoSrc:'videos/09.mp4',badge:'edit',thumbTime:2},{id:9,title:'自主剪辑作品 04',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/10封面.png',videoSrc:'videos/08.mp4',badge:'edit',thumbTime:2},{id:10,title:'自主剪辑作品 05',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/10.png',videoSrc:'videos/10.mp4',badge:'edit',thumbTime:2},{id:11,title:'自主剪辑作品 06',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/11.mp4',badge:'edit'},{id:12,title:'H5创作项目 01',description:'H5互动创作项目，标题待修改。',category:'h5',categoryLabel:'H5创作',duration:'0:00',thumbnail:'',videoSrc:'videos/12h5创作.mp4',badge:'h5'},{id:13,title:'H5创作项目 02',description:'H5互动创作项目，标题待修改。',category:'h5',categoryLabel:'H5创作',duration:'0:00',thumbnail:'',videoSrc:'videos/13h5创作.mp4',badge:'h5',thumbTime:2}];
+
+        // ==================== 渲染视频卡片 ====================
+        const videoGrid = document.getElementById('videoGrid');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalVideoWrapper = document.getElementById('modalVideoWrapper');
+        const modalInfo = document.getElementById('modalInfo');
+
+        function renderVideos(filter = 'all') {
+            const filtered = filter === 'all' 
+                ? videosData 
+                : videosData.filter(v => v.category === filter);
+
+            videoGrid.innerHTML = filtered.map(video => {
+                const isH5 = video.badge === 'h5';
+                const badgeText = video.badge === 'ai' ? 'AI生成' : video.badge === 'edit' ? '自主剪辑' : 'H5创作';
+                const thumbId = `thumb-${video.id}`;
+                return `
+                <div class="video-card ${isH5 ? 'h5-card' : ''}" data-id="${video.id}" onclick="openModal(${video.id})">
+                    <div class="video-thumb" id="${thumbId}">
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;opacity:0.3;background:linear-gradient(135deg,#fce4ec,#f8bbd0);">${isH5 ? '🎨' : '🎬'}</div>
+                        <div class="play-btn">▶</div>
+                        <span class="video-duration">${video.duration}</span>
+                        <span class="video-badge badge-${video.badge}">${badgeText}</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-meta">
+                            <span class="video-category">${video.categoryLabel}</span>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            // 自动从视频中提取第一帧作为封面
+            filtered.forEach(video => {
+                extractVideoFrame(video);
+            });
+        }
+
+        // 封面加载状态管理
+        const thumbLoadStates = new Map();
+
+        function setThumbLoading(videoId) {
+            const container = document.getElementById(`thumb-${videoId}`);
+            if (!container) return;
+            // 移除旧的占位符
+            const oldPlaceholder = container.querySelector('.thumb-placeholder');
+            if (oldPlaceholder) oldPlaceholder.remove();
+            // 添加加载动画
+            const loading = document.createElement('div');
+            loading.className = 'thumb-loading';
+            loading.id = `loading-${videoId}`;
+            loading.innerHTML = '<div class="spinner"></div>';
+            container.appendChild(loading);
+        }
+
+        function setThumbPlaceholder(video) {
+            const container = document.getElementById(`thumb-${video.id}`);
+            if (!container) return;
+            // 移除加载动画
+            const loading = document.getElementById(`loading-${video.id}`);
+            if (loading) loading.remove();
+            // 添加美化占位符
+            const placeholder = document.createElement('div');
+            placeholder.className = 'thumb-placeholder';
+            const badgeText = video.badge === 'ai' ? 'AI生成' : video.badge === 'edit' ? '自主剪辑' : 'H5创作';
+            const emoji = video.badge === 'h5' ? '🎨' : '🎬';
+            placeholder.innerHTML = `
+                <div class="placeholder-icon">${emoji}</div>
+                <div class="placeholder-title">${video.title}</div>
+                <div class="placeholder-badge">${badgeText}</div>
+            `;
+            container.appendChild(placeholder);
+        }
+
+        function setThumbImage(video, src) {
+            const container = document.getElementById(`thumb-${video.id}`);
+            if (!container) return;
+            // 移除加载动画和占位符
+            const loading = document.getElementById(`loading-${video.id}`);
+            if (loading) loading.remove();
+            const placeholder = container.querySelector('.thumb-placeholder');
+            if (placeholder) placeholder.remove();
+            // 创建封面图
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = video.title;
+            img.loading = 'lazy';
+            img.onload = () => {
+                img.classList.add('loaded');
+            };
+            img.onerror = () => {
+                img.remove();
+                setThumbPlaceholder(video);
+            };
+            container.appendChild(img);
+        }
+
+        function tryLoadImage(video, src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(src);
+                img.onerror = () => reject(new Error(`Failed to load: ${src}`));
+                img.src = src;
+            });
+        }
+
+        async function extractVideoFrame(video) {
+            const videoFile = video.videoSrc;
+            if (!videoFile) {
+                setThumbPlaceholder(video);
+                return;
+            }
+
+            // 显示加载动画
+            setThumbLoading(video.id);
+
+            let thumbFound = false;
+
+            // 策略1: 尝试 thumbnail 属性指定的封面图
+            if (video.thumbnail) {
+                try {
+                    await tryLoadImage(video, video.thumbnail);
+                    thumbFound = true;
+                    setThumbImage(video, video.thumbnail);
+                    return;
+                } catch (e) {
+                    // 继续尝试其他策略
+                }
+            }
+
+            // 策略2: 尝试同名封面图（如 04ai创作.png、01ai创作_cover.jpg）
+            const baseName = videoFile.replace(/\.[^.]+$/, '');
+            const autoThumbPaths = [`${baseName}.jpg`, `${baseName}.png`, `${baseName}_cover.jpg`, `${baseName}_cover.png`];
+            for (const thumbPath of autoThumbPaths) {
+                try {
+                    await tryLoadImage(video, thumbPath);
+                    thumbFound = true;
+                    setThumbImage(video, thumbPath);
+                    return;
+                } catch (e) {
+                    // 继续尝试
+                }
+            }
+
+            // 策略3: 从视频提取帧
+            try {
+                const frameDataUrl = await extractFrameFromVideo(videoFile, video.thumbTime);
+                if (frameDataUrl) {
+                    thumbFound = true;
+                    setThumbImage(video, frameDataUrl);
+                    return;
+                }
+            } catch (e) {
+                // 提取失败
+            }
+
+            // 所有策略都失败，显示美化占位符
+            setThumbPlaceholder(video);
+        }
+
+        function extractFrameFromVideo(videoFile, thumbTime) {
+            return new Promise((resolve, reject) => {
+                const v = document.createElement('video');
+                v.preload = 'auto';
+                v.muted = true;
+                v.playsInline = true;
+                v.width = 640;
+                v.height = 360;
+                v.style.cssText = 'position:fixed;left:-1000px;top:-1000px;width:640px;height:360px;opacity:0;pointer-events:none;z-index:-999;';
+                document.body.appendChild(v);
+
+                let resolved = false;
+                let metadataLoaded = false;
+
+                const seekTime = thumbTime !== undefined ? thumbTime : null;
+                const tryTimes = seekTime !== null 
+                    ? [seekTime, seekTime + 1, seekTime + 2, 0.5, 1, 2, 3, 5] 
+                    : [0.5, 1, 2, 3, 5, 8, 10];
+                let tryIndex = 0;
+
+                function cleanup() {
+                    v.remove();
+                }
+
+                function trySeek(time) {
+                    if (resolved) return;
+                    try {
+                        v.currentTime = Math.min(time, v.duration || 10);
+                    } catch(e) {
+                        tryNextFrame();
+                    }
+                }
+
+                function tryNextFrame() {
+                    tryIndex++;
+                    if (tryIndex < tryTimes.length) {
+                        setTimeout(() => trySeek(tryTimes[tryIndex]), 100);
+                    } else {
+                        // 所有时间点都失败
+                        if (!resolved) {
+                            resolved = true;
+                            cleanup();
+                            resolve(null);
+                        }
+                    }
+                }
+
+                function doSeek() {
+                    if (metadataLoaded) return;
+                    metadataLoaded = true;
+                    const time = seekTime !== null 
+                        ? Math.min(seekTime, v.duration || 10) 
+                        : Math.min((v.duration || 10) * 0.3, 3);
+                    trySeek(time > 0.5 ? time : 0.5);
+                }
+
+                v.addEventListener('loadedmetadata', doSeek);
+                v.addEventListener('canplay', doSeek);
+                v.addEventListener('loadeddata', doSeek);
+
+                v.addEventListener('seeked', () => {
+                    if (resolved) return;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 640;
+                    canvas.height = 360;
+                    const ctx = canvas.getContext('2d');
+
+                    try {
+                        ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+                    } catch(e) {
+                        tryNextFrame();
+                        return;
+                    }
+
+                    // 检查帧是否有内容
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const pixels = imageData.data;
+                    let hasContent = false;
+                    let totalBrightness = 0;
+                    const sampleStep = 100;
+
+                    for (let i = 0; i < pixels.length; i += 4 * sampleStep) {
+                        const r = pixels[i], g = pixels[i+1], b = pixels[i+2];
+                        const brightness = (r + g + b) / 3;
+                        totalBrightness += brightness;
+                        if (Math.abs(r - g) > 5 || Math.abs(g - b) > 5 || Math.abs(r - b) > 5) {
+                            hasContent = true;
+                        }
+                    }
+
+                    const avgBrightness = totalBrightness / (pixels.length / (4 * sampleStep));
+
+                    if (hasContent && avgBrightness > 10 && avgBrightness < 240) {
+                        resolved = true;
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        cleanup();
+                        resolve(dataUrl);
+                    } else {
+                        tryNextFrame();
+                    }
+                });
+
+                v.addEventListener('error', () => {
+                    if (!resolved) {
+                        resolved = true;
+                        cleanup();
+                        resolve(null);
+                    }
+                });
+
+                v.src = videoFile;
+
+                // 超时保护
+                setTimeout(() => {
+                    if (!resolved) {
+                        resolved = true;
+                        cleanup();
+                        resolve(null);
+                    }
+                }, 8000);
+            });
+        }
+
+        // ==================== 分类筛选 ====================
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderVideos(tab.dataset.filter);
+            });
+        });
+
+        // ==================== 打开视频弹窗 ====================
+        function openModal(id) {
+            const video = videosData.find(v => v.id === id);
+            if (!video) return;
+
+            if (video.videoSrc) {
+                const isUrl = video.videoSrc.startsWith('http');
+                if (isUrl && (video.videoSrc.includes('youtube') || video.videoSrc.includes('bilibili'))) {
+                    modalVideoWrapper.innerHTML = `<iframe src="${video.videoSrc}" frameborder="0" allowfullscreen></iframe>`;
+                } else {
+                    modalVideoWrapper.innerHTML = `<video src="${video.videoSrc}" controls autoplay preload="metadata" poster="${video.thumbnail || ''}" style="width:100%;height:100%;object-fit:contain;background:linear-gradient(135deg,#fce4ec,#f3e5f5);"></video>`;
+                }
+            } else {
+                modalVideoWrapper.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:1.2rem;background:linear-gradient(135deg,#fce4ec,#f3e5f5);"> 视频文件待添加</div>`;
+            }
+
+            modalInfo.innerHTML = `
+                <h3 class="modal-title">${video.title}</h3>
+                <p class="modal-desc">${video.description}</p>
+            `;
+
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ==================== 关闭弹窗 ====================
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            modalVideoWrapper.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ==================== 初始化 ====================
+        renderVideos();
+    </script>
+</body>
+</html>
