@@ -277,6 +277,16 @@
             border-color: var(--pink);
         }
 
+        .video-card.coming-soon {
+            opacity: 0.75;
+            cursor: default;
+        }
+
+        .video-card.coming-soon:hover {
+            transform: none;
+            box-shadow: var(--shadow);
+        }
+
         .video-thumb {
             position: relative;
             width: 100%;
@@ -841,7 +851,7 @@
 
     <script>
         // ==================== 视频数据 ====================
-        const videosData=[{id:1,title:'AI漫剧作品 01',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'3:10',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1dKTA6nEx6&autoplay=1',badge:'ai'},{id:2,title:'AI漫剧作品 02',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'1:15',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nEhB&autoplay=1',badge:'ai'},{id:3,title:'AI漫剧作品 03',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'1:12',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nE1q&autoplay=1',badge:'ai'},{id:4,title:'AI漫剧作品 04',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'2:08',thumbnail:'videos/04ai创作.png',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nERx&autoplay=1',badge:'ai'},{id:5,title:'AI漫剧作品 05',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'2:21',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nERj&autoplay=1',badge:'ai'},{id:6,title:'自主剪辑作品 01',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/06.mp4',badge:'edit'},{id:7,title:'自主剪辑作品 02',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/07.mp4',badge:'edit'},{id:8,title:'自主剪辑作品 03',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/09.png',videoSrc:'videos/09.mp4',badge:'edit',thumbTime:2},{id:9,title:'自主剪辑作品 04',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/10封面.png',videoSrc:'videos/08.mp4',badge:'edit',thumbTime:2},{id:10,title:'自主剪辑作品 05',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'videos/10.png',videoSrc:'videos/10.mp4',badge:'edit',thumbTime:2},{id:11,title:'自主剪辑作品 06',description:'自主剪辑的视频作品，标题待修改。',category:'edit',categoryLabel:'自主剪辑',duration:'0:00',thumbnail:'',videoSrc:'videos/11.mp4',badge:'edit'},{id:12,title:'H5创作项目 01',description:'H5互动创作项目，标题待修改。',category:'h5',categoryLabel:'H5创作',duration:'0:00',thumbnail:'',videoSrc:'videos/12h5创作.mp4',badge:'h5'},{id:13,title:'H5创作项目 02',description:'H5互动创作项目，标题待修改。',category:'h5',categoryLabel:'H5创作',duration:'0:00',thumbnail:'',videoSrc:'videos/13h5创作.mp4',badge:'h5',thumbTime:2}];
+        const videosData=[{id:1,title:'AI漫剧作品 01',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'3:10',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1dKTA6nEx6&autoplay=1',badge:'ai'},{id:2,title:'AI漫剧作品 02',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'1:15',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nEhB&autoplay=1',badge:'ai'},{id:3,title:'AI漫剧作品 03',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'1:12',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nE1q&autoplay=1',badge:'ai'},{id:4,title:'AI漫剧作品 04',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'2:08',thumbnail:'videos/04ai创作.png',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nERx&autoplay=1',badge:'ai'},{id:5,title:'AI漫剧作品 05',description:'AI生成的漫剧作品，标题待修改。',category:'ai',categoryLabel:'AI生成',duration:'2:21',thumbnail:'',videoSrc:'https://player.bilibili.com/player.html?bvid=BV1RKTA6nERj&autoplay=1',badge:'ai'},{id:6,title:'自主剪辑作品 01',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'',videoSrc:'',badge:'edit'},{id:7,title:'自主剪辑作品 02',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'',videoSrc:'',badge:'edit'},{id:8,title:'自主剪辑作品 03',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'videos/09.png',videoSrc:'',badge:'edit'},{id:9,title:'自主剪辑作品 04',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'videos/10封面.png',videoSrc:'',badge:'edit'},{id:10,title:'自主剪辑作品 05',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'videos/10.png',videoSrc:'',badge:'edit'},{id:11,title:'自主剪辑作品 06',description:'自主剪辑的视频作品，即将上线。',category:'edit',categoryLabel:'自主剪辑',duration:'即将上线',thumbnail:'',videoSrc:'',badge:'edit'},{id:12,title:'H5创作项目 01',description:'H5互动创作项目，即将上线。',category:'h5',categoryLabel:'H5创作',duration:'即将上线',thumbnail:'',videoSrc:'',badge:'h5'},{id:13,title:'H5创作项目 02',description:'H5互动创作项目，即将上线。',category:'h5',categoryLabel:'H5创作',duration:'即将上线',thumbnail:'',videoSrc:'',badge:'h5'}];
 
         // ==================== 渲染视频卡片 ====================
         const videoGrid = document.getElementById('videoGrid');
@@ -859,11 +869,12 @@
                 const isH5 = video.badge === 'h5';
                 const badgeText = video.badge === 'ai' ? 'AI生成' : video.badge === 'edit' ? '自主剪辑' : 'H5创作';
                 const thumbId = `thumb-${video.id}`;
+                const isComing = video.duration === '即将上线';
                 return `
-                <div class="video-card ${isH5 ? 'h5-card' : ''}" data-id="${video.id}" onclick="openModal(${video.id})">
+                <div class="video-card ${isH5 ? 'h5-card' : ''} ${isComing ? 'coming-soon' : ''}" data-id="${video.id}" ${isComing ? '' : `onclick="openModal(${video.id})"`}>
                     <div class="video-thumb" id="${thumbId}">
                         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;opacity:0.3;background:linear-gradient(135deg,#fce4ec,#f8bbd0);">${isH5 ? '🎨' : '🎬'}</div>
-                        <div class="play-btn">▶</div>
+                        ${isComing ? '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,0.7);z-index:2;backdrop-filter:blur(2px);"><span style="font-size:2rem;">🔒</span><span style="font-size:0.85rem;color:var(--pink-deeper);font-weight:600;margin-top:4px;">即将上线</span></div>' : '<div class="play-btn">▶</div>'}
                         <span class="video-duration">${video.duration}</span>
                         <span class="video-badge badge-${video.badge}">${badgeText}</span>
                     </div>
